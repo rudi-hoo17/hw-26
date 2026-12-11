@@ -37,4 +37,32 @@ public class MovieMapService {
 
         return new ArrayList<>();
     }
+
+    public Map<String, List<Movie>> createMoviesByDirector(List<Movie> movies) {
+        Map<String, List<Movie>> moviesByDirector = new HashMap<>();
+
+        for (Movie movie : movies) {
+            String directorName = movie.getDirector().getFullName().toLowerCase();
+
+            if (!moviesByDirector.containsKey(directorName)) {
+                moviesByDirector.put(directorName, new ArrayList<>());
+            }
+
+            moviesByDirector.get(directorName).add(movie);
+        }
+
+        return moviesByDirector;
+    }
+
+    public List<Movie> searchByDirector(
+            Map<String, List<Movie>> moviesByDirector, String directorName) {
+
+        String searchName = directorName.trim().toLowerCase();
+
+        if (moviesByDirector.containsKey(searchName)) {
+            return moviesByDirector.get(searchName);
+        }
+
+        return new ArrayList<>();
+    }
 }

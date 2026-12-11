@@ -30,6 +30,9 @@ public class MovieApplication {
         Map<String, List<Movie>> moviesByActor =
                 movieMapService.createMoviesByActor(movies);
 
+        Map<String, List<Movie>> moviesByDirector =
+                movieMapService.createMoviesByDirector(movies);
+
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
@@ -41,6 +44,7 @@ public class MovieApplication {
             System.out.println("5. Sort movies by name");
             System.out.println("6. Sort movies by director");
             System.out.println("7. Search movies by actor");
+            System.out.println("8. Search movies by director");
             System.out.println("0. Exit");
             System.out.println("=================================");
             System.out.print("Choose an option: ");
@@ -132,6 +136,16 @@ public class MovieApplication {
                             movieMapService.searchByActor(moviesByActor, actorName);
 
                     movieService.printMovies(actorMovies);
+                    break;
+
+                case 8:
+                    System.out.print("Enter director name: ");
+                    String directorName = scanner.nextLine();
+
+                    List<Movie> directorMovies =
+                            movieMapService.searchByDirector(moviesByDirector, directorName);
+
+                    movieService.printMovies(directorMovies);
                     break;
 
                 case 0:
