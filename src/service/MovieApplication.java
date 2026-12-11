@@ -5,6 +5,7 @@ import model.MoviesData;
 import util.JsonReader;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 public class MovieApplication {
@@ -24,6 +25,10 @@ public class MovieApplication {
         MovieService movieService = new MovieService();
         MovieSearchService searchService = new MovieSearchService();
         MovieSorter movieSorter = new MovieSorter();
+        MovieMapService movieMapService = new MovieMapService();
+
+        Map<String, List<Movie>> moviesByActor =
+                movieMapService.createMoviesByActor(movies);
 
         Scanner scanner = new Scanner(System.in);
 
@@ -35,6 +40,7 @@ public class MovieApplication {
             System.out.println("4. Sort movies by year");
             System.out.println("5. Sort movies by name");
             System.out.println("6. Sort movies by director");
+            System.out.println("7. Search movies by actor");
             System.out.println("0. Exit");
             System.out.println("=================================");
             System.out.print("Choose an option: ");
@@ -116,6 +122,16 @@ public class MovieApplication {
                     } else {
                         System.out.println("Invalid direction!");
                     }
+                    break;
+
+                case 7:
+                    System.out.print("Enter actor name: ");
+                    String actorName = scanner.nextLine();
+
+                    List<Movie> actorMovies =
+                            movieMapService.searchByActor(moviesByActor, actorName);
+
+                    movieService.printMovies(actorMovies);
                     break;
 
                 case 0:
