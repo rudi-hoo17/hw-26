@@ -1,6 +1,5 @@
-
-import model.Movie;
 import model.MoviesData;
+import service.MovieService;
 import util.JsonReader;
 
 public class Main {
@@ -14,12 +13,11 @@ public class Main {
         if (moviesData != null) {
 
             System.out.println("JSON file loaded successfully!");
-            System.out.println("Number of movies: " +
-                    moviesData.getMovies().size());
+            System.out.println();
 
-            for (Movie movie : moviesData.getMovies()) {
-                System.out.println(movie.getName());
-            }
+            MovieService movieService = new MovieService();
+
+            movieService.printMovies(moviesData.getMovies());
         }
     }
 }
