@@ -36,6 +36,9 @@ public class MovieApplication {
         Map<Integer, List<Movie>> moviesByYear =
                 movieMapService.createMoviesByYear(movies);
 
+        Map<String, List<String>> actorsAndRoles =
+                movieMapService.createActorsAndRoles(movies);
+
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
@@ -49,6 +52,7 @@ public class MovieApplication {
             System.out.println("7. Search movies by actor");
             System.out.println("8. Search movies by director");
             System.out.println("9. Search movies by year");
+            System.out.println("10. Show all unique actors and their roles");
             System.out.println("0. Exit");
             System.out.println("=================================");
             System.out.print("Choose an option: ");
@@ -161,6 +165,10 @@ public class MovieApplication {
                             movieMapService.searchByYear(moviesByYear, year);
 
                     movieService.printMovies(yearMovies);
+                    break;
+
+                case 10:
+                    movieService.printAllActors(actorsAndRoles);
                     break;
 
                 case 0:

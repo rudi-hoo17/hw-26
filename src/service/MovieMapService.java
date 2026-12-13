@@ -91,4 +91,26 @@ public class MovieMapService {
 
         return new ArrayList<>();
     }
+
+    public Map<String, List<String>> createActorsAndRoles(List<Movie> movies) {
+        Map<String, List<String>> actorsAndRoles = new HashMap<>();
+
+        for (Movie movie : movies) {
+            for (Actor actor : movie.getCast()) {
+
+                String actorName = actor.getFullName();
+                String role = actor.getRole();
+
+                if (!actorsAndRoles.containsKey(actorName)) {
+                    actorsAndRoles.put(actorName, new ArrayList<>());
+                }
+
+                if (!actorsAndRoles.get(actorName).contains(role)) {
+                    actorsAndRoles.get(actorName).add(role);
+                }
+            }
+        }
+
+        return actorsAndRoles;
+    }
 }
