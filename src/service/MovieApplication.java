@@ -57,6 +57,12 @@ public class MovieApplication {
             System.out.println("=================================");
             System.out.print("Choose an option: ");
 
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Please enter a number.");
+                scanner.nextLine();
+                continue;
+            }
+
             int choice = scanner.nextInt();
             scanner.nextLine();
 

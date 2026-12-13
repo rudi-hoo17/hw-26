@@ -66,6 +66,11 @@ public class MovieService {
 
     public void printAllActors(Map<String, List<String>> actorsAndRoles) {
 
+        if (actorsAndRoles == null || actorsAndRoles.isEmpty()) {
+            System.out.println("No actors found.");
+            return;
+        }
+
         List<String> actorNames = new ArrayList<>(actorsAndRoles.keySet());
 
         for (int i = 0; i < actorNames.size() - 1; i++) {
