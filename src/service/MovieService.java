@@ -35,4 +35,30 @@ public class MovieService {
 
         System.out.println("------------------------------------------");
     }
+
+    public void printActorMovies(List<Movie> movies, String actorName) {
+
+        if (movies == null || movies.isEmpty()) {
+            System.out.println("No movies found for this actor.");
+            return;
+        }
+
+        System.out.println("\nMovies and roles of " + actorName + ":");
+
+        for (Movie movie : movies) {
+
+            for (Actor actor : movie.getCast()) {
+
+                if (actor.getFullName().equalsIgnoreCase(actorName.trim())) {
+
+                    System.out.println("------------------------------------------");
+                    System.out.println("Movie: " + movie.getName());
+                    System.out.println("Year: " + movie.getYear());
+                    System.out.println("Role: " + actor.getRole());
+                }
+            }
+        }
+
+        System.out.println("------------------------------------------");
+    }
 }

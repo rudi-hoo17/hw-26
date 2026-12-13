@@ -33,6 +33,9 @@ public class MovieApplication {
         Map<String, List<Movie>> moviesByDirector =
                 movieMapService.createMoviesByDirector(movies);
 
+        Map<Integer, List<Movie>> moviesByYear =
+                movieMapService.createMoviesByYear(movies);
+
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
@@ -45,6 +48,7 @@ public class MovieApplication {
             System.out.println("6. Sort movies by director");
             System.out.println("7. Search movies by actor");
             System.out.println("8. Search movies by director");
+            System.out.println("9. Search movies by year");
             System.out.println("0. Exit");
             System.out.println("=================================");
             System.out.print("Choose an option: ");
@@ -135,7 +139,7 @@ public class MovieApplication {
                     List<Movie> actorMovies =
                             movieMapService.searchByActor(moviesByActor, actorName);
 
-                    movieService.printMovies(actorMovies);
+                    movieService.printActorMovies(actorMovies, actorName);
                     break;
 
                 case 8:
@@ -146,6 +150,17 @@ public class MovieApplication {
                             movieMapService.searchByDirector(moviesByDirector, directorName);
 
                     movieService.printMovies(directorMovies);
+                    break;
+
+                case 9:
+                    System.out.print("Enter release year: ");
+                    int year = scanner.nextInt();
+                    scanner.nextLine();
+
+                    List<Movie> yearMovies =
+                            movieMapService.searchByYear(moviesByYear, year);
+
+                    movieService.printMovies(yearMovies);
                     break;
 
                 case 0:

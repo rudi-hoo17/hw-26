@@ -65,4 +65,30 @@ public class MovieMapService {
 
         return new ArrayList<>();
     }
+
+    public Map<Integer, List<Movie>> createMoviesByYear(List<Movie> movies) {
+        Map<Integer, List<Movie>> moviesByYear = new HashMap<>();
+
+        for (Movie movie : movies) {
+            int year = movie.getYear();
+
+            if (!moviesByYear.containsKey(year)) {
+                moviesByYear.put(year, new ArrayList<>());
+            }
+
+            moviesByYear.get(year).add(movie);
+        }
+
+        return moviesByYear;
+    }
+
+    public List<Movie> searchByYear(
+            Map<Integer, List<Movie>> moviesByYear, int year) {
+
+        if (moviesByYear.containsKey(year)) {
+            return moviesByYear.get(year);
+        }
+
+        return new ArrayList<>();
+    }
 }
